@@ -207,6 +207,16 @@ describe("estimateCost", () => {
       dotted: "claude-haiku-5.5",
       expected: { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 },
     },
+    {
+      model: "claude-sonnet-5-6",
+      dotted: "claude-sonnet-5.6",
+      expected: { input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5 },
+    },
+    {
+      model: "claude-opus-5-6",
+      dotted: "claude-opus-5.6",
+      expected: { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 },
+    },
   ])("prices $model across transport spellings", ({ model, dotted, expected }) => {
     for (const alias of [
       model,
@@ -237,13 +247,17 @@ describe("estimateCost", () => {
 
   it("keeps unknown Sonnet and Haiku variants unmapped", () => {
     for (const model of [
-      "claude-sonnet-5-6",
-      "claude-sonnet-5.6",
+      "claude-sonnet-5-7",
+      "claude-sonnet-5.7",
       "claude-sonnet-5-55",
+      "claude-sonnet-5-66",
+      "claude-opus-5-7",
+      "claude-opus-5.7",
+      "claude-opus-5-66",
       "claude-haiku-5-6",
       "claude-haiku-5.6",
       "claude-haiku-5-55",
-      ...["claude-sonnet-5", "claude-sonnet-5-5", "claude-haiku-5-5"].flatMap(
+      ...["claude-sonnet-5", "claude-sonnet-5-5", "claude-sonnet-5-6", "claude-opus-5-6", "claude-haiku-5-5"].flatMap(
         (base) => ["x", "-preview", "-latest-preview", "-20261001x", "[1m]junk", "[1m][2m]", "[]"].map(
           (suffix) => base + suffix,
         ),
